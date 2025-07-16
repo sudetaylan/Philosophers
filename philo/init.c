@@ -6,7 +6,7 @@
 /*   By: staylan <staylan@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/11 17:58:16 by staylan           #+#    #+#             */
-/*   Updated: 2025/07/11 18:02:20 by staylan          ###   ########.fr       */
+/*   Updated: 2025/07/16 19:23:59 by staylan          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,15 +14,6 @@
 
 int	init_tdata(char **argv, t_data *data, int argc)
 {
-	int	i;
-
-	i = 1;
-	while (i < 5)
-	{
-		if (ft_atoi(argv[i]) <= 0)
-			return (0);
-		i++;
-	}
 	data->is_ended = 0;
 	data->number_of_philos = ft_atoi(argv[1]);
 	data->time_to_die = ft_atoi(argv[2]);
@@ -30,7 +21,7 @@ int	init_tdata(char **argv, t_data *data, int argc)
 	data->time_to_sleep = ft_atoi(argv[4]);
 	if (argc == 6 && ft_atoi(argv[5]) > 0)
 		data->number_of_eat = ft_atoi(argv[5]);
-	else if (argc == 6 && ft_atoi(argv[5]) < 0)
+	else if (argc == 6 && ft_atoi(argv[5]) <= 0)
 		return (0);
 	else
 		data->number_of_eat = -1;
@@ -88,7 +79,6 @@ int	init_tphilo(t_data *data, t_philo **philo)
 		(*philo)[i].meals_eaten = 0;
 		pthread_mutex_lock(&((*philo)[i].meal_lock));
 		(*philo)[i].last_meal_time = get_time_ms();
-		(*philo)[i].phi_start_time = get_time_ms();
 		pthread_mutex_unlock(&((*philo)[i].meal_lock));
 		(*philo)[i].l_fork = i;
 		(*philo)[i].r_fork = (i + 1) % data->number_of_philos;
@@ -107,7 +97,6 @@ void	handle_threads(t_data *data, t_philo *philo)
 	while (++i < data->number_of_philos)
 	{
 		pthread_mutex_lock(&philo[i].meal_lock);
-		philo[i].phi_start_time = data->start_time;
 		philo[i].last_meal_time = data->start_time;
 		pthread_mutex_unlock(&philo[i].meal_lock);
 	}

@@ -6,11 +6,24 @@
 /*   By: staylan <staylan@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/11 17:56:28 by staylan           #+#    #+#             */
-/*   Updated: 2025/07/11 18:01:23 by staylan          ###   ########.fr       */
+/*   Updated: 2025/07/16 19:25:57 by staylan          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
+
+static int	zero_control(char **argv)
+{
+	int	i;
+
+	i = 0;
+	while (++i < 5)
+	{
+		if (ft_atoi(argv[i]) == 0)
+			return (0);
+	}
+	return (1);
+}
 
 int	arg_control(char **argv)
 {
@@ -23,7 +36,7 @@ int	arg_control(char **argv)
 		j = 0;
 		while (argv[i][j])
 		{
-			if (argv[i][j] == '-' && j == 0)
+			if (argv[i][j] == '+' && j == 0)
 				j++;
 			if (argv[i][j] <= '9' && argv[i][j] >= '0')
 				;
@@ -33,6 +46,8 @@ int	arg_control(char **argv)
 		}
 		i++;
 	}
+	if (!zero_control(argv))
+		return (0);
 	return (1);
 }
 

@@ -6,19 +6,11 @@
 /*   By: staylan <staylan@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/11 17:57:54 by staylan           #+#    #+#             */
-/*   Updated: 2025/07/11 18:01:16 by staylan          ###   ########.fr       */
+/*   Updated: 2025/07/16 18:18:09 by staylan          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
-
-void	set_last_meal_time(t_philo *philo)
-{
-	pthread_mutex_lock(&philo->meal_lock);
-	philo->last_meal_time = get_time_ms();
-	philo->phi_start_time = get_time_ms();
-	pthread_mutex_unlock(&philo->meal_lock);
-}
 
 int	check_sim_ended(t_data *data)
 {
@@ -45,7 +37,7 @@ void	print_status(t_philo *philo, const char *msg)
 	pthread_mutex_lock(&(philo->data->print_lock));
 	if (!check_sim_ended(philo->data))
 		printf("%lld %d %s\n",
-			get_time_ms() - philo->phi_start_time, philo->id, msg);
+			get_time_ms() - philo->data->start_time, philo->id, msg);
 	pthread_mutex_unlock(&(philo->data->print_lock));
 }
 
