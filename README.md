@@ -1,4 +1,4 @@
-# philo
+# philosophers
 
 A solution to the **Dining Philosophers** problem in C, using POSIX threads and mutexes.
 Built as part of the 42 İstanbul curriculum.
